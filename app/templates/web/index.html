@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Neuigkeiten per E-Mail</h1>
+<p>Erhalte eine E-Mail, sobald auf <a href="{{ watch_url }}" rel="noopener">{{ site_name }}</a> ein neuer Beitrag erscheint.</p>
+
+<form method="post" action="/subscribe" novalidate>
+  <label for="email">E-Mail-Adresse</label>
+  <input id="email" name="email" type="email" autocomplete="email" required
+         value="{{ email or '' }}" {% if error %}aria-invalid="true" aria-describedby="error"{% endif %}>
+  {% if error %}<p id="error" class="error" role="alert">Diese Adresse ist ungültig: {{ error }}</p>{% endif %}
+
+  {# Honeypot: hidden from people, bots tend to fill it in. #}
+  <div class="hp" aria-hidden="true">
+    <label for="website">Website</label>
+    <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+  </div>
+
+  <button type="submit">Anmelden</button>
+</form>
+
+<p class="small">
+  Du bekommst zuerst eine E-Mail mit einem Bestätigungslink. Erst danach senden wir Benachrichtigungen.
+  Gespeichert wird nur deine E-Mail-Adresse. Sie wird nur für diese Benachrichtigungen verwendet und
+  beim Abmelden gelöscht. Unbestätigte Anmeldungen werden automatisch gelöscht.
+</p>
+{% endblock %}

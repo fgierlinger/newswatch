@@ -1,0 +1,30 @@
+services:
+  newswatch:
+    build: .
+    image: ghcr.io/fgierlinger/newswatch:latest
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      # Trust X-Forwarded-For only from your reverse proxy's address.
+      FORWARDED_ALLOW_IPS: ${FORWARDED_ALLOW_IPS:-127.0.0.1}
+    ports:
+      - "127.0.0.1:8000:8000"   # put a TLS reverse proxy in front for public use
+    volumes:
+      - newswatch-data:/data
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+
+  # Local testing only: catches all mail, web UI on http://localhost:8025
+  # Start with: docker compose --profile dev up
+  mailpit:
+    image: axllent/mailpit:latest
+    profiles: [dev]
+    ports:
+      - "127.0.0.1:8025:8025"
+
+volumes:
+  newswatch-data:

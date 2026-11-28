@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="de"><body style="font-family:system-ui,sans-serif;color:#1d2330;line-height:1.5">
+{% if items %}
+<p>Neu auf <a href="{{ watch_url }}">{{ site_name }}</a>:</p>
+<ul>
+{% for item in items %}  <li><a href="{{ item.url }}">{{ item.title }}</a></li>
+{% endfor %}</ul>
+{% else %}
+<p>Die Seite <a href="{{ watch_url }}">{{ site_name }}</a> wurde aktualisiert.</p>
+{% endif %}
+<p style="color:#5d6675;font-size:13px;margin-top:2em">Du erhältst diese E-Mail, weil du dich für Benachrichtigungen angemeldet hast. <a href="{{ unsubscribe_url }}" style="color:#5d6675">Abmelden</a></p>
+</body></html>

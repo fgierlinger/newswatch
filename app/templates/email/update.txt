@@ -1,0 +1,9 @@
+{% if items %}Neu auf {{ site_name }}:
+{% for item in items %}
+- {{ item.title }}
+  {{ item.url }}
+{% endfor %}{% else %}Die Seite {{ site_name }} wurde aktualisiert:
+{{ watch_url }}
+{% endif %}
+--
+Abmelden: {{ unsubscribe_url }}

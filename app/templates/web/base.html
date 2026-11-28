@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>{% block title %}{{ site_name }}{% endblock %} – Benachrichtigungen</title>
+  <link rel="stylesheet" href="{{ url_for('static', path='style.css') }}">
+</head>
+<body>
+  <main class="card">
+    <p class="eyebrow">E-Mail-Benachrichtigung</p>
+    {% block content %}{% endblock %}
+  </main>
+  <footer>
+    Beobachtet: <a href="{{ watch_url }}" rel="noopener">{{ site_name }}</a>
+  </footer>
+</body>
+</html>

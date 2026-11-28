@@ -1,0 +1,8 @@
+[project]
+name = "newswatch"
+version = "1.0.0"
+description = "Watches a news page and emails confirmed subscribers about new articles"
+requires-python = ">=3.12"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

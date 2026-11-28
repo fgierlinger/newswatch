@@ -1,0 +1,8 @@
+Hallo,
+
+jemand (hoffentlich du) möchte per E-Mail über Neuigkeiten auf {{ site_name }} informiert werden.
+
+Bitte bestätige die Anmeldung mit diesem Link (gültig für {{ valid_hours }} Stunden):
+{{ confirm_url }}
+
+Wenn du dich nicht angemeldet hast, ignoriere diese E-Mail einfach. Deine Adresse wird dann automatisch gelöscht.
