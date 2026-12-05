@@ -1,14 +1,14 @@
 # syntax=docker/dockerfile:1
 
 # --- build stage: install dependencies into a virtualenv -------------------
-FROM python:3.13-slim AS build
+FROM python:3.15-slim AS build
 ENV PIP_NO_CACHE_DIR=1 PIP_DISABLE_PIP_VERSION_CHECK=1
 RUN python -m venv /venv
 COPY requirements.txt .
 RUN /venv/bin/pip install -r requirements.txt
 
 # --- runtime stage ---------------------------------------------------------
-FROM python:3.13-slim
+FROM python:3.15-slim
 LABEL org.opencontainers.image.title="newswatch" \
       org.opencontainers.image.description="Watches a news page and emails confirmed subscribers" \
       org.opencontainers.image.source="https://github.com/fgierlinger/newswatch"
